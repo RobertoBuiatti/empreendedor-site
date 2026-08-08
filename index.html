@@ -18,17 +18,20 @@
 </head>
 <body>
 
-<header class="hero wrap">
+<div class="grade" aria-hidden="true"></div>
+
+<header class="hero wrap" id="topo">
+    <div class="holofote" aria-hidden="true"></div>
     <img class="hero__icon" src="img/icon.png" alt="Ícone do aplicativo Empreendedor" width="96" height="96">
     <h1 class="hero__name">Empreendedor</h1>
     <p class="hero__tagline">Gestão do negócio</p>
     <div class="accent-line"></div>
     <p class="hero__pitch">Agenda, clientes, estoque e financeiro num app só. Feito para quem trabalha por conta própria.</p>
 
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.buiatti.empreendedor">Baixar no Google Play</a>
-    <p class="cta__note">Grátis para começar · Android</p>
+    <a class="cta cta--feixe" href="https://play.google.com/store/apps/details?id=com.buiatti.empreendedor"><span>Baixar no Google Play</span></a>
+    <p class="cta__note">7 dias grátis · Depois R$ 14,99/mês ou R$ 149,99/ano · Android</p>
 
-    <img class="hero__shot" src="img/01-dashboard.png" alt="Tela inicial do app mostrando receita do dia, agendamentos confirmados e pendentes" width="1080" height="2400" fetchpriority="high">
+    <img class="hero__shot" src="telas/full/01-dashboard.webp" alt="Tela inicial do app mostrando receita do dia, agendamentos confirmados e pendentes" width="560" height="1244" fetchpriority="high">
 </header>
 
 <main>
@@ -52,7 +55,7 @@
                     <li>Bloqueio de horário para folga e feriado</li>
                 </ul>
             </div>
-            <img class="hour__shot" src="img/02-agenda.png" alt="Calendário do app com os agendamentos do dia" width="1080" height="2400" loading="lazy">
+            <img class="hour__shot" src="telas/full/02-agenda.webp" alt="Calendário do app com os agendamentos do dia" width="560" height="1244" loading="lazy">
         </div>
     </article>
 
@@ -69,7 +72,7 @@
                     <li>Clientes recorrentes marcados sozinhos</li>
                 </ul>
             </div>
-            <img class="hour__shot" src="img/03-clientes.png" alt="Lista de clientes cadastrados no app" width="1080" height="2400" loading="lazy">
+            <img class="hour__shot" src="telas/full/03-clientes.webp" alt="Lista de clientes cadastrados no app" width="560" height="1244" loading="lazy">
         </div>
     </article>
 
@@ -85,7 +88,7 @@
                     <li>Serviços periódicos que se repetem sozinhos</li>
                 </ul>
             </div>
-            <img class="hour__shot" src="img/05-servicos.png" alt="Catálogo de serviços com preço e duração" width="1080" height="2400" loading="lazy">
+            <img class="hour__shot" src="telas/full/05-servicos.webp" alt="Catálogo de serviços com preço e duração" width="560" height="1244" loading="lazy">
         </div>
     </article>
 
@@ -101,7 +104,7 @@
                     <li>Unidade, ml, g, kg, litro ou par</li>
                 </ul>
             </div>
-            <img class="hour__shot" src="img/08-estoque.png" alt="Controle de estoque com quantidades e alertas" width="1080" height="2400" loading="lazy">
+            <img class="hour__shot" src="telas/full/08-estoque.webp" alt="Controle de estoque com quantidades e alertas" width="560" height="1244" loading="lazy">
         </div>
     </article>
 
@@ -117,7 +120,7 @@
                     <li>Lançamento direto no financeiro</li>
                 </ul>
             </div>
-            <img class="hour__shot" src="img/09-vendas.png" alt="Tela de registro de vendas de produtos" width="1080" height="2400" loading="lazy">
+            <img class="hour__shot" src="telas/full/09-vendas.webp" alt="Tela de registro de vendas de produtos" width="560" height="1244" loading="lazy">
         </div>
     </article>
 
@@ -134,7 +137,7 @@
                     <li>Filtro por mês ou por ano</li>
                 </ul>
             </div>
-            <img class="hour__shot" src="img/10-financeiro.png" alt="Demonstrativo financeiro com receitas, despesas e lucro" width="1080" height="2400" loading="lazy">
+            <img class="hour__shot" src="telas/full/10-financeiro.webp" alt="Demonstrativo financeiro com receitas, despesas e lucro" width="560" height="1244" loading="lazy">
         </div>
     </article>
 
@@ -151,10 +154,124 @@
                     <li>Exportação em CSV</li>
                 </ul>
             </div>
-            <img class="hour__shot" src="img/12-relatorios.png" alt="Relatórios com gráficos de desempenho do negócio" width="1080" height="2400" loading="lazy">
+            <img class="hour__shot" src="telas/full/12-relatorios.webp" alt="Relatórios com gráficos de desempenho do negócio" width="560" height="1244" loading="lazy">
         </div>
     </article>
 
+</section>
+
+<section class="galeria" id="telas">
+    <div class="wrap galeria__cabeca reveal">
+        <h2>Todas as telas</h2>
+        <p>As 43 telas do app. Toque em qualquer uma para ver de perto.</p>
+    </div>
+
+    <div class="marquee" role="region" aria-label="Galeria com todas as telas do aplicativo">
+        <div class="marquee__pista" data-fileira="0">
+          <div class="marquee__grupo">
+            <button class="tela" type="button" data-full="telas/full/00-login.webp" data-titulo="Entrar"><img src="telas/thumb/00-login.webp" alt="Tela Entrar" width="270" height="600" loading="lazy" decoding="async"><span>Entrar</span></button>
+            <button class="tela" type="button" data-full="telas/full/02-agenda.webp" data-titulo="Agenda"><img src="telas/thumb/02-agenda.webp" alt="Tela Agenda" width="270" height="600" loading="lazy" decoding="async"><span>Agenda</span></button>
+            <button class="tela" type="button" data-full="telas/full/03-clientes.webp" data-titulo="Clientes"><img src="telas/thumb/03-clientes.webp" alt="Tela Clientes" width="270" height="600" loading="lazy" decoding="async"><span>Clientes</span></button>
+            <button class="tela" type="button" data-full="telas/full/03d-importar-contatos.webp" data-titulo="Importar contatos"><img src="telas/thumb/03d-importar-contatos.webp" alt="Tela Importar contatos" width="270" height="600" loading="lazy" decoding="async"><span>Importar contatos</span></button>
+            <button class="tela" type="button" data-full="telas/full/05-servicos.webp" data-titulo="Serviços"><img src="telas/thumb/05-servicos.webp" alt="Tela Serviços" width="270" height="600" loading="lazy" decoding="async"><span>Serviços</span></button>
+            <button class="tela" type="button" data-full="telas/full/07-funcionarios.webp" data-titulo="Equipe"><img src="telas/thumb/07-funcionarios.webp" alt="Tela Equipe" width="270" height="600" loading="lazy" decoding="async"><span>Equipe</span></button>
+            <button class="tela" type="button" data-full="telas/full/08b-movimento-estoque.webp" data-titulo="Movimento de estoque"><img src="telas/thumb/08b-movimento-estoque.webp" alt="Tela Movimento de estoque" width="270" height="600" loading="lazy" decoding="async"><span>Movimento de estoque</span></button>
+            <button class="tela" type="button" data-full="telas/full/09b-nova-venda.webp" data-titulo="Nova venda"><img src="telas/thumb/09b-nova-venda.webp" alt="Tela Nova venda" width="270" height="600" loading="lazy" decoding="async"><span>Nova venda</span></button>
+            <button class="tela" type="button" data-full="telas/full/11-bloqueios.webp" data-titulo="Bloqueios"><img src="telas/thumb/11-bloqueios.webp" alt="Tela Bloqueios" width="270" height="600" loading="lazy" decoding="async"><span>Bloqueios</span></button>
+            <button class="tela" type="button" data-full="telas/full/12b-relatorios-vendas.webp" data-titulo="Relatório de vendas"><img src="telas/thumb/12b-relatorios-vendas.webp" alt="Tela Relatório de vendas" width="270" height="600" loading="lazy" decoding="async"><span>Relatório de vendas</span></button>
+            <button class="tela" type="button" data-full="telas/full/12e-relatorios-retencao.webp" data-titulo="Retenção de clientes"><img src="telas/thumb/12e-relatorios-retencao.webp" alt="Tela Retenção de clientes" width="270" height="600" loading="lazy" decoding="async"><span>Retenção de clientes</span></button>
+            <button class="tela" type="button" data-full="telas/full/13-enderecos.webp" data-titulo="Locais de atendimento"><img src="telas/thumb/13-enderecos.webp" alt="Tela Locais de atendimento" width="270" height="600" loading="lazy" decoding="async"><span>Locais de atendimento</span></button>
+            <button class="tela" type="button" data-full="telas/full/15-configuracoes.webp" data-titulo="Configurações"><img src="telas/thumb/15-configuracoes.webp" alt="Tela Configurações" width="270" height="600" loading="lazy" decoding="async"><span>Configurações</span></button>
+            <button class="tela" type="button" data-full="telas/full/16-menu-lateral.webp" data-titulo="Menu"><img src="telas/thumb/16-menu-lateral.webp" alt="Tela Menu" width="270" height="600" loading="lazy" decoding="async"><span>Menu</span></button>
+            <button class="tela" type="button" data-full="telas/full/19-recuperacao-senha.webp" data-titulo="Recuperar senha"><img src="telas/thumb/19-recuperacao-senha.webp" alt="Tela Recuperar senha" width="270" height="600" loading="lazy" decoding="async"><span>Recuperar senha</span></button>
+          </div>
+          <div class="marquee__grupo" aria-hidden="true">
+            <button class="tela" type="button" data-full="telas/full/00-login.webp" data-titulo="Entrar"><img src="telas/thumb/00-login.webp" alt="Tela Entrar" width="270" height="600" loading="lazy" decoding="async"><span>Entrar</span></button>
+            <button class="tela" type="button" data-full="telas/full/02-agenda.webp" data-titulo="Agenda"><img src="telas/thumb/02-agenda.webp" alt="Tela Agenda" width="270" height="600" loading="lazy" decoding="async"><span>Agenda</span></button>
+            <button class="tela" type="button" data-full="telas/full/03-clientes.webp" data-titulo="Clientes"><img src="telas/thumb/03-clientes.webp" alt="Tela Clientes" width="270" height="600" loading="lazy" decoding="async"><span>Clientes</span></button>
+            <button class="tela" type="button" data-full="telas/full/03d-importar-contatos.webp" data-titulo="Importar contatos"><img src="telas/thumb/03d-importar-contatos.webp" alt="Tela Importar contatos" width="270" height="600" loading="lazy" decoding="async"><span>Importar contatos</span></button>
+            <button class="tela" type="button" data-full="telas/full/05-servicos.webp" data-titulo="Serviços"><img src="telas/thumb/05-servicos.webp" alt="Tela Serviços" width="270" height="600" loading="lazy" decoding="async"><span>Serviços</span></button>
+            <button class="tela" type="button" data-full="telas/full/07-funcionarios.webp" data-titulo="Equipe"><img src="telas/thumb/07-funcionarios.webp" alt="Tela Equipe" width="270" height="600" loading="lazy" decoding="async"><span>Equipe</span></button>
+            <button class="tela" type="button" data-full="telas/full/08b-movimento-estoque.webp" data-titulo="Movimento de estoque"><img src="telas/thumb/08b-movimento-estoque.webp" alt="Tela Movimento de estoque" width="270" height="600" loading="lazy" decoding="async"><span>Movimento de estoque</span></button>
+            <button class="tela" type="button" data-full="telas/full/09b-nova-venda.webp" data-titulo="Nova venda"><img src="telas/thumb/09b-nova-venda.webp" alt="Tela Nova venda" width="270" height="600" loading="lazy" decoding="async"><span>Nova venda</span></button>
+            <button class="tela" type="button" data-full="telas/full/11-bloqueios.webp" data-titulo="Bloqueios"><img src="telas/thumb/11-bloqueios.webp" alt="Tela Bloqueios" width="270" height="600" loading="lazy" decoding="async"><span>Bloqueios</span></button>
+            <button class="tela" type="button" data-full="telas/full/12b-relatorios-vendas.webp" data-titulo="Relatório de vendas"><img src="telas/thumb/12b-relatorios-vendas.webp" alt="Tela Relatório de vendas" width="270" height="600" loading="lazy" decoding="async"><span>Relatório de vendas</span></button>
+            <button class="tela" type="button" data-full="telas/full/12e-relatorios-retencao.webp" data-titulo="Retenção de clientes"><img src="telas/thumb/12e-relatorios-retencao.webp" alt="Tela Retenção de clientes" width="270" height="600" loading="lazy" decoding="async"><span>Retenção de clientes</span></button>
+            <button class="tela" type="button" data-full="telas/full/13-enderecos.webp" data-titulo="Locais de atendimento"><img src="telas/thumb/13-enderecos.webp" alt="Tela Locais de atendimento" width="270" height="600" loading="lazy" decoding="async"><span>Locais de atendimento</span></button>
+            <button class="tela" type="button" data-full="telas/full/15-configuracoes.webp" data-titulo="Configurações"><img src="telas/thumb/15-configuracoes.webp" alt="Tela Configurações" width="270" height="600" loading="lazy" decoding="async"><span>Configurações</span></button>
+            <button class="tela" type="button" data-full="telas/full/16-menu-lateral.webp" data-titulo="Menu"><img src="telas/thumb/16-menu-lateral.webp" alt="Tela Menu" width="270" height="600" loading="lazy" decoding="async"><span>Menu</span></button>
+            <button class="tela" type="button" data-full="telas/full/19-recuperacao-senha.webp" data-titulo="Recuperar senha"><img src="telas/thumb/19-recuperacao-senha.webp" alt="Tela Recuperar senha" width="270" height="600" loading="lazy" decoding="async"><span>Recuperar senha</span></button>
+          </div>
+        </div>
+        <div class="marquee__pista" data-fileira="1">
+          <div class="marquee__grupo">
+            <button class="tela" type="button" data-full="telas/full/01-dashboard.webp" data-titulo="Início"><img src="telas/thumb/01-dashboard.webp" alt="Tela Início" width="270" height="600" loading="lazy" decoding="async"><span>Início</span></button>
+            <button class="tela" type="button" data-full="telas/full/02b-novo-agendamento.webp" data-titulo="Novo agendamento"><img src="telas/thumb/02b-novo-agendamento.webp" alt="Tela Novo agendamento" width="270" height="600" loading="lazy" decoding="async"><span>Novo agendamento</span></button>
+            <button class="tela" type="button" data-full="telas/full/03b-novo-cliente.webp" data-titulo="Novo cliente"><img src="telas/thumb/03b-novo-cliente.webp" alt="Tela Novo cliente" width="270" height="600" loading="lazy" decoding="async"><span>Novo cliente</span></button>
+            <button class="tela" type="button" data-full="telas/full/04-anamnese.webp" data-titulo="Ficha técnica"><img src="telas/thumb/04-anamnese.webp" alt="Tela Ficha técnica" width="270" height="600" loading="lazy" decoding="async"><span>Ficha técnica</span></button>
+            <button class="tela" type="button" data-full="telas/full/05b-novo-servico.webp" data-titulo="Novo serviço"><img src="telas/thumb/05b-novo-servico.webp" alt="Tela Novo serviço" width="270" height="600" loading="lazy" decoding="async"><span>Novo serviço</span></button>
+            <button class="tela" type="button" data-full="telas/full/07b-novo-funcionario.webp" data-titulo="Novo funcionário"><img src="telas/thumb/07b-novo-funcionario.webp" alt="Tela Novo funcionário" width="270" height="600" loading="lazy" decoding="async"><span>Novo funcionário</span></button>
+            <button class="tela" type="button" data-full="telas/full/08c-novo-produto.webp" data-titulo="Novo produto"><img src="telas/thumb/08c-novo-produto.webp" alt="Tela Novo produto" width="270" height="600" loading="lazy" decoding="async"><span>Novo produto</span></button>
+            <button class="tela" type="button" data-full="telas/full/10-financeiro.webp" data-titulo="Financeiro"><img src="telas/thumb/10-financeiro.webp" alt="Tela Financeiro" width="270" height="600" loading="lazy" decoding="async"><span>Financeiro</span></button>
+            <button class="tela" type="button" data-full="telas/full/11b-novo-bloqueio.webp" data-titulo="Novo bloqueio"><img src="telas/thumb/11b-novo-bloqueio.webp" alt="Tela Novo bloqueio" width="270" height="600" loading="lazy" decoding="async"><span>Novo bloqueio</span></button>
+            <button class="tela" type="button" data-full="telas/full/12c-relatorios-vendas-tab.webp" data-titulo="Vendas por período"><img src="telas/thumb/12c-relatorios-vendas-tab.webp" alt="Tela Vendas por período" width="270" height="600" loading="lazy" decoding="async"><span>Vendas por período</span></button>
+            <button class="tela" type="button" data-full="telas/full/12f-relatorios-horario-pico.webp" data-titulo="Horário de pico"><img src="telas/thumb/12f-relatorios-horario-pico.webp" alt="Tela Horário de pico" width="270" height="600" loading="lazy" decoding="async"><span>Horário de pico</span></button>
+            <button class="tela" type="button" data-full="telas/full/13b-novo-local.webp" data-titulo="Novo local"><img src="telas/thumb/13b-novo-local.webp" alt="Tela Novo local" width="270" height="600" loading="lazy" decoding="async"><span>Novo local</span></button>
+            <button class="tela" type="button" data-full="telas/full/15b-temas.webp" data-titulo="Temas"><img src="telas/thumb/15b-temas.webp" alt="Tela Temas" width="270" height="600" loading="lazy" decoding="async"><span>Temas</span></button>
+            <button class="tela" type="button" data-full="telas/full/17-alterar-email.webp" data-titulo="Alterar e-mail"><img src="telas/thumb/17-alterar-email.webp" alt="Tela Alterar e-mail" width="270" height="600" loading="lazy" decoding="async"><span>Alterar e-mail</span></button>
+          </div>
+          <div class="marquee__grupo" aria-hidden="true">
+            <button class="tela" type="button" data-full="telas/full/01-dashboard.webp" data-titulo="Início"><img src="telas/thumb/01-dashboard.webp" alt="Tela Início" width="270" height="600" loading="lazy" decoding="async"><span>Início</span></button>
+            <button class="tela" type="button" data-full="telas/full/02b-novo-agendamento.webp" data-titulo="Novo agendamento"><img src="telas/thumb/02b-novo-agendamento.webp" alt="Tela Novo agendamento" width="270" height="600" loading="lazy" decoding="async"><span>Novo agendamento</span></button>
+            <button class="tela" type="button" data-full="telas/full/03b-novo-cliente.webp" data-titulo="Novo cliente"><img src="telas/thumb/03b-novo-cliente.webp" alt="Tela Novo cliente" width="270" height="600" loading="lazy" decoding="async"><span>Novo cliente</span></button>
+            <button class="tela" type="button" data-full="telas/full/04-anamnese.webp" data-titulo="Ficha técnica"><img src="telas/thumb/04-anamnese.webp" alt="Tela Ficha técnica" width="270" height="600" loading="lazy" decoding="async"><span>Ficha técnica</span></button>
+            <button class="tela" type="button" data-full="telas/full/05b-novo-servico.webp" data-titulo="Novo serviço"><img src="telas/thumb/05b-novo-servico.webp" alt="Tela Novo serviço" width="270" height="600" loading="lazy" decoding="async"><span>Novo serviço</span></button>
+            <button class="tela" type="button" data-full="telas/full/07b-novo-funcionario.webp" data-titulo="Novo funcionário"><img src="telas/thumb/07b-novo-funcionario.webp" alt="Tela Novo funcionário" width="270" height="600" loading="lazy" decoding="async"><span>Novo funcionário</span></button>
+            <button class="tela" type="button" data-full="telas/full/08c-novo-produto.webp" data-titulo="Novo produto"><img src="telas/thumb/08c-novo-produto.webp" alt="Tela Novo produto" width="270" height="600" loading="lazy" decoding="async"><span>Novo produto</span></button>
+            <button class="tela" type="button" data-full="telas/full/10-financeiro.webp" data-titulo="Financeiro"><img src="telas/thumb/10-financeiro.webp" alt="Tela Financeiro" width="270" height="600" loading="lazy" decoding="async"><span>Financeiro</span></button>
+            <button class="tela" type="button" data-full="telas/full/11b-novo-bloqueio.webp" data-titulo="Novo bloqueio"><img src="telas/thumb/11b-novo-bloqueio.webp" alt="Tela Novo bloqueio" width="270" height="600" loading="lazy" decoding="async"><span>Novo bloqueio</span></button>
+            <button class="tela" type="button" data-full="telas/full/12c-relatorios-vendas-tab.webp" data-titulo="Vendas por período"><img src="telas/thumb/12c-relatorios-vendas-tab.webp" alt="Tela Vendas por período" width="270" height="600" loading="lazy" decoding="async"><span>Vendas por período</span></button>
+            <button class="tela" type="button" data-full="telas/full/12f-relatorios-horario-pico.webp" data-titulo="Horário de pico"><img src="telas/thumb/12f-relatorios-horario-pico.webp" alt="Tela Horário de pico" width="270" height="600" loading="lazy" decoding="async"><span>Horário de pico</span></button>
+            <button class="tela" type="button" data-full="telas/full/13b-novo-local.webp" data-titulo="Novo local"><img src="telas/thumb/13b-novo-local.webp" alt="Tela Novo local" width="270" height="600" loading="lazy" decoding="async"><span>Novo local</span></button>
+            <button class="tela" type="button" data-full="telas/full/15b-temas.webp" data-titulo="Temas"><img src="telas/thumb/15b-temas.webp" alt="Tela Temas" width="270" height="600" loading="lazy" decoding="async"><span>Temas</span></button>
+            <button class="tela" type="button" data-full="telas/full/17-alterar-email.webp" data-titulo="Alterar e-mail"><img src="telas/thumb/17-alterar-email.webp" alt="Tela Alterar e-mail" width="270" height="600" loading="lazy" decoding="async"><span>Alterar e-mail</span></button>
+          </div>
+        </div>
+        <div class="marquee__pista" data-fileira="2">
+          <div class="marquee__grupo">
+            <button class="tela" type="button" data-full="telas/full/01b-dashboard-grafico.webp" data-titulo="Gráfico do dia"><img src="telas/thumb/01b-dashboard-grafico.webp" alt="Tela Gráfico do dia" width="270" height="600" loading="lazy" decoding="async"><span>Gráfico do dia</span></button>
+            <button class="tela" type="button" data-full="telas/full/02c-finalizar-atendimento.webp" data-titulo="Finalizar atendimento"><img src="telas/thumb/02c-finalizar-atendimento.webp" alt="Tela Finalizar atendimento" width="270" height="600" loading="lazy" decoding="async"><span>Finalizar atendimento</span></button>
+            <button class="tela" type="button" data-full="telas/full/03c-ficha-cliente.webp" data-titulo="Ficha do cliente"><img src="telas/thumb/03c-ficha-cliente.webp" alt="Tela Ficha do cliente" width="270" height="600" loading="lazy" decoding="async"><span>Ficha do cliente</span></button>
+            <button class="tela" type="button" data-full="telas/full/04b-anamnese-editor.webp" data-titulo="Editor de ficha"><img src="telas/thumb/04b-anamnese-editor.webp" alt="Tela Editor de ficha" width="270" height="600" loading="lazy" decoding="async"><span>Editor de ficha</span></button>
+            <button class="tela" type="button" data-full="telas/full/06-servicos-periodicos.webp" data-titulo="Serviços periódicos"><img src="telas/thumb/06-servicos-periodicos.webp" alt="Tela Serviços periódicos" width="270" height="600" loading="lazy" decoding="async"><span>Serviços periódicos</span></button>
+            <button class="tela" type="button" data-full="telas/full/08-estoque.webp" data-titulo="Estoque"><img src="telas/thumb/08-estoque.webp" alt="Tela Estoque" width="270" height="600" loading="lazy" decoding="async"><span>Estoque</span></button>
+            <button class="tela" type="button" data-full="telas/full/09-vendas.webp" data-titulo="Vendas"><img src="telas/thumb/09-vendas.webp" alt="Tela Vendas" width="270" height="600" loading="lazy" decoding="async"><span>Vendas</span></button>
+            <button class="tela" type="button" data-full="telas/full/10b-financeiro-lancamentos.webp" data-titulo="Lançamentos"><img src="telas/thumb/10b-financeiro-lancamentos.webp" alt="Tela Lançamentos" width="270" height="600" loading="lazy" decoding="async"><span>Lançamentos</span></button>
+            <button class="tela" type="button" data-full="telas/full/12-relatorios.webp" data-titulo="Relatórios"><img src="telas/thumb/12-relatorios.webp" alt="Tela Relatórios" width="270" height="600" loading="lazy" decoding="async"><span>Relatórios</span></button>
+            <button class="tela" type="button" data-full="telas/full/12d-relatorios-equipe.webp" data-titulo="Desempenho da equipe"><img src="telas/thumb/12d-relatorios-equipe.webp" alt="Tela Desempenho da equipe" width="270" height="600" loading="lazy" decoding="async"><span>Desempenho da equipe</span></button>
+            <button class="tela" type="button" data-full="telas/full/12g-relatorios-lucratividade.webp" data-titulo="Lucratividade"><img src="telas/thumb/12g-relatorios-lucratividade.webp" alt="Tela Lucratividade" width="270" height="600" loading="lazy" decoding="async"><span>Lucratividade</span></button>
+            <button class="tela" type="button" data-full="telas/full/14-lembretes.webp" data-titulo="Lembretes"><img src="telas/thumb/14-lembretes.webp" alt="Tela Lembretes" width="270" height="600" loading="lazy" decoding="async"><span>Lembretes</span></button>
+            <button class="tela" type="button" data-full="telas/full/15c-gerenciar-abas.webp" data-titulo="Abas da navegação"><img src="telas/thumb/15c-gerenciar-abas.webp" alt="Tela Abas da navegação" width="270" height="600" loading="lazy" decoding="async"><span>Abas da navegação</span></button>
+            <button class="tela" type="button" data-full="telas/full/18-alterar-senha.webp" data-titulo="Alterar senha"><img src="telas/thumb/18-alterar-senha.webp" alt="Tela Alterar senha" width="270" height="600" loading="lazy" decoding="async"><span>Alterar senha</span></button>
+          </div>
+          <div class="marquee__grupo" aria-hidden="true">
+            <button class="tela" type="button" data-full="telas/full/01b-dashboard-grafico.webp" data-titulo="Gráfico do dia"><img src="telas/thumb/01b-dashboard-grafico.webp" alt="Tela Gráfico do dia" width="270" height="600" loading="lazy" decoding="async"><span>Gráfico do dia</span></button>
+            <button class="tela" type="button" data-full="telas/full/02c-finalizar-atendimento.webp" data-titulo="Finalizar atendimento"><img src="telas/thumb/02c-finalizar-atendimento.webp" alt="Tela Finalizar atendimento" width="270" height="600" loading="lazy" decoding="async"><span>Finalizar atendimento</span></button>
+            <button class="tela" type="button" data-full="telas/full/03c-ficha-cliente.webp" data-titulo="Ficha do cliente"><img src="telas/thumb/03c-ficha-cliente.webp" alt="Tela Ficha do cliente" width="270" height="600" loading="lazy" decoding="async"><span>Ficha do cliente</span></button>
+            <button class="tela" type="button" data-full="telas/full/04b-anamnese-editor.webp" data-titulo="Editor de ficha"><img src="telas/thumb/04b-anamnese-editor.webp" alt="Tela Editor de ficha" width="270" height="600" loading="lazy" decoding="async"><span>Editor de ficha</span></button>
+            <button class="tela" type="button" data-full="telas/full/06-servicos-periodicos.webp" data-titulo="Serviços periódicos"><img src="telas/thumb/06-servicos-periodicos.webp" alt="Tela Serviços periódicos" width="270" height="600" loading="lazy" decoding="async"><span>Serviços periódicos</span></button>
+            <button class="tela" type="button" data-full="telas/full/08-estoque.webp" data-titulo="Estoque"><img src="telas/thumb/08-estoque.webp" alt="Tela Estoque" width="270" height="600" loading="lazy" decoding="async"><span>Estoque</span></button>
+            <button class="tela" type="button" data-full="telas/full/09-vendas.webp" data-titulo="Vendas"><img src="telas/thumb/09-vendas.webp" alt="Tela Vendas" width="270" height="600" loading="lazy" decoding="async"><span>Vendas</span></button>
+            <button class="tela" type="button" data-full="telas/full/10b-financeiro-lancamentos.webp" data-titulo="Lançamentos"><img src="telas/thumb/10b-financeiro-lancamentos.webp" alt="Tela Lançamentos" width="270" height="600" loading="lazy" decoding="async"><span>Lançamentos</span></button>
+            <button class="tela" type="button" data-full="telas/full/12-relatorios.webp" data-titulo="Relatórios"><img src="telas/thumb/12-relatorios.webp" alt="Tela Relatórios" width="270" height="600" loading="lazy" decoding="async"><span>Relatórios</span></button>
+            <button class="tela" type="button" data-full="telas/full/12d-relatorios-equipe.webp" data-titulo="Desempenho da equipe"><img src="telas/thumb/12d-relatorios-equipe.webp" alt="Tela Desempenho da equipe" width="270" height="600" loading="lazy" decoding="async"><span>Desempenho da equipe</span></button>
+            <button class="tela" type="button" data-full="telas/full/12g-relatorios-lucratividade.webp" data-titulo="Lucratividade"><img src="telas/thumb/12g-relatorios-lucratividade.webp" alt="Tela Lucratividade" width="270" height="600" loading="lazy" decoding="async"><span>Lucratividade</span></button>
+            <button class="tela" type="button" data-full="telas/full/14-lembretes.webp" data-titulo="Lembretes"><img src="telas/thumb/14-lembretes.webp" alt="Tela Lembretes" width="270" height="600" loading="lazy" decoding="async"><span>Lembretes</span></button>
+            <button class="tela" type="button" data-full="telas/full/15c-gerenciar-abas.webp" data-titulo="Abas da navegação"><img src="telas/thumb/15c-gerenciar-abas.webp" alt="Tela Abas da navegação" width="270" height="600" loading="lazy" decoding="async"><span>Abas da navegação</span></button>
+            <button class="tela" type="button" data-full="telas/full/18-alterar-senha.webp" data-titulo="Alterar senha"><img src="telas/thumb/18-alterar-senha.webp" alt="Tela Alterar senha" width="270" height="600" loading="lazy" decoding="async"><span>Alterar senha</span></button>
+          </div>
+        </div>
+    </div>
 </section>
 
 <section class="who wrap reveal">
@@ -168,10 +285,42 @@
     </p>
 </section>
 
+<section class="planos wrap reveal" id="planos">
+    <h2>Quanto custa</h2>
+    <p class="planos__chamada">Os 7 primeiros dias são grátis. Depois, escolha como prefere pagar.</p>
+
+    <div class="planos__grade">
+        <div class="plano">
+            <p class="plano__nome">Mensal</p>
+            <p class="plano__valor"><span class="plano__moeda">R$</span>14,99</p>
+            <p class="plano__periodo">por mês</p>
+            <ul class="plano__itens">
+                <li>7 dias grátis para testar</li>
+                <li>Todos os recursos liberados</li>
+                <li>Cancele quando quiser</li>
+            </ul>
+        </div>
+
+        <div class="plano plano--destaque">
+            <p class="plano__selo">Economize 17%</p>
+            <p class="plano__nome">Anual</p>
+            <p class="plano__valor"><span class="plano__moeda">R$</span>149,99</p>
+            <p class="plano__periodo">por ano — equivale a R$ 12,50 por mês</p>
+            <ul class="plano__itens">
+                <li>7 dias grátis para testar</li>
+                <li>Todos os recursos liberados</li>
+                <li>Dois meses de graça na conta do ano</li>
+            </ul>
+        </div>
+    </div>
+
+    <p class="planos__nota">Sem compromisso. A cobrança só começa depois dos 7 dias, e você cancela pela Google Play a qualquer momento.</p>
+</section>
+
 <section class="close wrap reveal">
     <h2>Comece hoje mesmo</h2>
     <a class="cta" href="https://play.google.com/store/apps/details?id=com.buiatti.empreendedor">Baixar no Google Play</a>
-    <p class="cta__note">Funciona offline · 8 idiomas · Backup e exportação em CSV</p>
+    <p class="cta__note">7 dias grátis · Sem compromisso · Cancele quando quiser</p>
 </section>
 </main>
 
@@ -187,25 +336,126 @@
     </div>
 </footer>
 
+<!-- Visualizador de tela. <dialog> nativo: já traz backdrop, fechar no
+     Esc, foco preso e retorno do foco ao botão de origem. -->
+<dialog class="visor" id="visor" aria-label="Tela do aplicativo ampliada">
+    <button class="visor__fechar" type="button" data-fechar aria-label="Fechar">&times;</button>
+    <img id="visor-img" src="" alt="">
+    <p id="visor-titulo"></p>
+</dialog>
+
 <script>
-// Revela as seções conforme entram na tela. Sem IntersectionObserver
-// (ou com movimento reduzido), tudo já nasce visível — o CSS acima
-// cuida do caso de prefers-reduced-motion.
 (function () {
-    var alvos = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-        alvos.forEach(function (el) { el.classList.add('is-visible'); });
-        return;
-    }
-    var obs = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (e) {
-            if (e.isIntersecting) {
+    'use strict';
+
+    var poucoMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* 1. Revelação no scroll, em cascata dentro de cada seção. */
+    (function () {
+        var alvos = document.querySelectorAll('.reveal');
+        if (poucoMovimento || !('IntersectionObserver' in window)) {
+            alvos.forEach(function (el) { el.classList.add('is-visible'); });
+            return;
+        }
+        var obs = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) {
+                if (!e.isIntersecting) return;
                 e.target.classList.add('is-visible');
                 obs.unobserve(e.target);
-            }
+            });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        alvos.forEach(function (el) { obs.observe(el); });
+    })();
+
+    /* 2. Holofote do hero: segue o ponteiro via duas variáveis CSS.
+          Em toque não há ponteiro, então fica no lugar padrão. */
+    (function () {
+        var hero = document.querySelector('.hero');
+        if (!hero || poucoMovimento || !window.matchMedia('(pointer: fine)').matches) return;
+        var pendente = false, px = 0, py = 0;
+        hero.addEventListener('pointermove', function (e) {
+            var r = hero.getBoundingClientRect();
+            px = e.clientX - r.left;
+            py = e.clientY - r.top;
+            if (pendente) return;
+            pendente = true;
+            requestAnimationFrame(function () {
+                hero.style.setProperty('--mx', px + 'px');
+                hero.style.setProperty('--my', py + 'px');
+                pendente = false;
+            });
         });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    alvos.forEach(function (el) { obs.observe(el); });
+    })();
+
+    /* 3. A régua do dia se preenche conforme a página rola — o traço
+          acompanha a passagem do tempo que a seção descreve. */
+    (function () {
+        var dia = document.querySelector('.day');
+        if (!dia || poucoMovimento) return;
+        var pendente = false;
+        function medir() {
+            var r = dia.getBoundingClientRect();
+            var alvo = window.innerHeight * 0.5;
+            var pct = (alvo - r.top) / r.height;
+            dia.style.setProperty('--progresso', Math.max(0, Math.min(1, pct)));
+            pendente = false;
+        }
+        window.addEventListener('scroll', function () {
+            if (pendente) return;
+            pendente = true;
+            requestAnimationFrame(medir);
+        }, { passive: true });
+        medir();
+    })();
+
+    /* 4. Inclinação 3D dos prints sob o ponteiro. */
+    (function () {
+        if (poucoMovimento || !window.matchMedia('(pointer: fine)').matches) return;
+        document.querySelectorAll('.hour__shot').forEach(function (img) {
+            img.addEventListener('pointermove', function (e) {
+                var r = img.getBoundingClientRect();
+                var gx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+                var gy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+                img.style.transform = 'perspective(900px) rotateY(' + (gx * 6).toFixed(2) +
+                                      'deg) rotateX(' + (-gy * 6).toFixed(2) + 'deg) translateZ(0)';
+            });
+            img.addEventListener('pointerleave', function () { img.style.transform = ''; });
+        });
+    })();
+
+    /* 5. Galeria: as pistas só animam quando estão na tela, senão a
+          animação roda à toa e consome bateria no celular. */
+    (function () {
+        var pistas = document.querySelectorAll('.marquee__pista');
+        if (!pistas.length || poucoMovimento || !('IntersectionObserver' in window)) return;
+        var obs = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) {
+                e.target.classList.toggle('is-rolando', e.isIntersecting);
+            });
+        }, { rootMargin: '200px' });
+        pistas.forEach(function (p) { obs.observe(p); });
+    })();
+
+    /* 6. Visualizador da tela cheia. */
+    (function () {
+        var visor = document.getElementById('visor');
+        if (!visor || typeof visor.showModal !== 'function') return;
+        var img = document.getElementById('visor-img');
+        var titulo = document.getElementById('visor-titulo');
+
+        document.addEventListener('click', function (e) {
+            var botao = e.target.closest('.tela');
+            if (botao) {
+                img.src = botao.dataset.full;
+                img.alt = 'Tela ' + botao.dataset.titulo;
+                titulo.textContent = botao.dataset.titulo;
+                visor.showModal();
+                return;
+            }
+            // Clique no backdrop (fora da imagem) ou no X fecha.
+            if (e.target === visor || e.target.hasAttribute('data-fechar')) visor.close();
+        });
+    })();
 })();
 </script>
 

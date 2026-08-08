@@ -34,6 +34,29 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* ---------- Grade de fundo ----------
+   Malha fixa que desliza devagar atrás de tudo, com máscara radial
+   para sumir nas bordas. Dá profundidade sem competir com o texto. */
+
+.grade {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+        linear-gradient(var(--rule-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--rule-soft) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 75%);
+    animation: grade-desliza 24s linear infinite;
+}
+
+@keyframes grade-desliza {
+    to { background-position: 56px 56px; }
 }
 
 /* height:auto é obrigatório aqui: as <img> declaram width/height
@@ -75,6 +98,23 @@ a:hover {
     padding-top: 5rem;
     padding-bottom: 4rem;
     text-align: center;
+    position: relative;
+    --mx: 50%;
+    --my: 30%;
+}
+
+/* Holofote que segue o ponteiro. As coordenadas chegam por
+   --mx/--my, atualizadas em requestAnimationFrame. */
+.holofote {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        rgba(0, 255, 240, 0.10),
+        transparent 65%);
+    transition: background 0.15s ease-out;
 }
 
 .hero__icon {
@@ -95,6 +135,23 @@ a:hover {
     text-transform: uppercase;
     letter-spacing: 0.14em;
     font-weight: 700;
+
+    /* Brilho que percorre a palavra. A cor sólida acima permanece
+       como fallback: onde background-clip:text não pinta, o título
+       continua ciano legível em vez de transparente. */
+    background: linear-gradient(100deg,
+        #00fff0 0%, #00fff0 38%,
+        #ffffff 45%, #ff00ff 50%, #ffffff 55%,
+        #00fff0 62%, #00fff0 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brilho-titulo 7s linear infinite;
+}
+
+@keyframes brilho-titulo {
+    to { background-position: -250% 0; }
 }
 
 .hero__tagline {
@@ -144,6 +201,44 @@ a:hover {
     transform: translateY(0);
 }
 
+/* ---------- Feixe girando na borda do botão ----------
+   O botão tem fundo opaco, então o pseudo-elemento atrás só aparece
+   nos 2px que sobram — lendo como um facho que dá a volta. */
+
+@property --angulo {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.cta--feixe {
+    position: relative;
+    isolation: isolate;
+}
+
+.cta--feixe::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 6px;
+    background: conic-gradient(
+        from var(--angulo),
+        transparent 55%,
+        rgba(255, 255, 255, 0.95) 72%,
+        var(--accent) 80%,
+        transparent 90%);
+    animation: girar-feixe 3.5s linear infinite;
+}
+
+@keyframes girar-feixe {
+    to { --angulo: 360deg; }
+}
+
+.cta--feixe span {
+    position: relative;
+}
+
 .cta__note {
     margin-top: 0.9rem;
     font-size: 0.85rem;
@@ -166,6 +261,25 @@ a:hover {
 .day {
     padding-top: 2rem;
     padding-bottom: 4rem;
+    position: relative;
+    --progresso: 0;
+}
+
+/* O traço da régua se preenche conforme a página rola: a seção
+   descreve a passagem de um dia, e a linha acompanha esse avanço.
+   Fica exatamente sobre a borda das linhas .hour__body —
+   1.5rem do .wrap + 6.5rem da coluna do horário + 2.5rem de gap. */
+.day::after {
+    content: '';
+    position: absolute;
+    left: 10.5rem;
+    top: 0;
+    width: 2px;
+    height: calc(var(--progresso) * 100%);
+    background: linear-gradient(180deg, transparent, var(--accent));
+    box-shadow: 0 0 12px var(--accent);
+    opacity: 0.8;
+    pointer-events: none;
 }
 
 .day__intro {
@@ -266,6 +380,194 @@ a:hover {
     border: 1px solid var(--rule);
     border-radius: 12px;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+    will-change: transform;
+}
+
+.hour__shot:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 26px rgba(0, 255, 240, 0.18);
+}
+
+/* ---------- Galeria: as 43 telas ----------
+   Três pistas correndo em direções alternadas. Cada pista contém o
+   mesmo grupo duas vezes, então deslocar 50% cai exatamente no
+   início da cópia e o laço fecha sem salto. */
+
+.galeria {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    border-top: 1px solid var(--rule-soft);
+    overflow: hidden;
+}
+
+.galeria__cabeca {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.galeria__cabeca h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.galeria__cabeca p {
+    margin-top: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.marquee {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    /* Esmaece nas laterais para as pistas não "cortarem" na borda */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__pista {
+    display: flex;
+    width: max-content;
+    gap: 1rem;
+}
+
+.marquee__grupo {
+    display: flex;
+    gap: 1rem;
+    padding-right: 1rem;
+}
+
+.marquee__pista.is-rolando {
+    animation: correr 70s linear infinite;
+}
+
+.marquee__pista[data-fileira="1"].is-rolando {
+    animation-direction: reverse;
+    animation-duration: 85s;
+}
+
+.marquee__pista[data-fileira="2"].is-rolando {
+    animation-duration: 95s;
+}
+
+@keyframes correr {
+    to { transform: translateX(-50%); }
+}
+
+/* Parar sob o ponteiro ou com foco no teclado: pista em movimento
+   é impossível de clicar. */
+.marquee:hover .marquee__pista,
+.marquee:focus-within .marquee__pista {
+    animation-play-state: paused;
+}
+
+.tela {
+    flex: 0 0 auto;
+    width: 135px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.tela img {
+    width: 135px;
+    height: 300px;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--container-bg);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tela span {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+}
+
+.tela:hover img,
+.tela:focus-visible img {
+    transform: translateY(-6px) scale(1.04);
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 22px rgba(0, 255, 240, 0.25);
+}
+
+.tela:hover span,
+.tela:focus-visible span {
+    color: var(--accent);
+}
+
+/* ---------- Visualizador ---------- */
+
+.visor {
+    border: 0;
+    padding: 0;
+    background: none;
+    /* margin:auto é o que centraliza um dialog modal. O reset
+       `* { margin: 0 }` no topo desta folha o apaga, e sem esta
+       linha o visor abre grudado no canto superior esquerdo. */
+    margin: auto;
+    max-width: min(92vw, 340px);
+    max-height: 92vh;
+    overflow: visible;
+    color: var(--text-primary);
+}
+
+.visor::backdrop {
+    background: rgba(5, 5, 18, 0.88);
+    backdrop-filter: blur(6px);
+}
+
+.visor img {
+    width: 100%;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+}
+
+.visor p {
+    margin-top: 0.85rem;
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.visor__fechar {
+    position: absolute;
+    top: -2.75rem;
+    right: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.6rem;
+    line-height: 1;
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.visor__fechar:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.visor[open] {
+    animation: visor-entra 0.22s ease-out;
+}
+
+@keyframes visor-entra {
+    from { opacity: 0; transform: scale(0.96); }
 }
 
 /* ---------- Para quem é ---------- */
@@ -297,6 +599,135 @@ a:hover {
 .who__list b {
     color: var(--text-primary);
     font-weight: 600;
+}
+
+/* ---------- Planos ---------- */
+
+.planos {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    border-top: 1px solid var(--rule-soft);
+    text-align: center;
+}
+
+.planos h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.planos__chamada {
+    margin-top: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.planos__grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 46rem;
+    margin: 2.5rem auto 0;
+}
+
+.plano {
+    position: relative;
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: rgba(20, 20, 40, 0.5);
+    text-align: left;
+}
+
+/* O anual ganha a borda em gradiente: é a oferta que queremos
+   que o olho encontre primeiro. */
+.plano--destaque {
+    border-color: transparent;
+    background:
+        linear-gradient(rgba(20, 20, 40, 0.92), rgba(20, 20, 40, 0.92)) padding-box,
+        var(--accent-gradient) border-box;
+    border: 1px solid transparent;
+}
+
+.plano__selo {
+    position: absolute;
+    top: -0.85rem;
+    right: 1.5rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--accent-gradient);
+    color: #000;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.plano__nome {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-secondary);
+}
+
+.plano__valor {
+    margin-top: 0.5rem;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.plano__moeda {
+    font-size: 0.5em;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-right: 0.25rem;
+    vertical-align: 0.35em;
+}
+
+.plano__periodo {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.plano__itens {
+    list-style: none;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule-soft);
+}
+
+.plano__itens li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+.plano__itens li::before {
+    content: "◈";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+.planos__nota {
+    max-width: 38rem;
+    margin: 2rem auto 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+    .planos__grade {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
 }
 
 /* ---------- Fechamento ---------- */
@@ -351,6 +782,10 @@ footer p {
     transform: none;
 }
 
+/* Movimento reduzido: nada se move sozinho. A galeria vira um grid
+   estático com as 43 telas — o conteúdo continua todo acessível,
+   só perde a animação. */
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -362,8 +797,55 @@ footer p {
         transition: none;
     }
 
-    .cta {
+    .cta,
+    .tela img,
+    .hour__shot,
+    .holofote {
         transition: none;
+    }
+
+    .grade,
+    .hero__name,
+    .cta--feixe::before,
+    .marquee__pista,
+    .visor[open] {
+        animation: none;
+    }
+
+    .holofote,
+    .day::after {
+        display: none;
+    }
+
+    .hero__name {
+        -webkit-text-fill-color: var(--accent);
+        background: none;
+    }
+
+    .marquee {
+        display: block;
+        -webkit-mask-image: none;
+        mask-image: none;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    .marquee__pista {
+        width: auto;
+    }
+
+    .marquee__grupo {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 1.25rem;
+        padding-right: 0;
+        justify-items: center;
+    }
+
+    /* A cópia existe só para fechar o laço da animação */
+    .marquee__grupo[aria-hidden="true"] {
+        display: none;
     }
 }
 
@@ -417,5 +899,10 @@ footer p {
     .hour__body {
         border-left: none;
         padding-left: 0;
+    }
+
+    /* Sem coluna de horário no celular, a régua não tem onde correr */
+    .day::after {
+        display: none;
     }
 }
