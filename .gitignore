@@ -1,0 +1,14 @@
+# Ferramentas locais
+.codegraphcontext/
+.cgcignore
+.vexp/
+.claude/
+
+# Artefatos de teste
+.playwright-mcp/
+*.local.png
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
