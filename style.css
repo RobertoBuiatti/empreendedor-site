@@ -1,0 +1,421 @@
+/* Empreendedor — landing
+   Paleta extraída das telas do próprio app: fundo #050512,
+   superfície #141428, ciano e magenta como acentos. A página é a
+   antessala do app — quem baixa deve reconhecer a mesma marca ao
+   abrir. Estrutura herdada do style.css das páginas legais. */
+
+:root {
+    --bg-color: #050512;
+    --container-bg: #141428;
+    --accent: #00fff0;
+    --accent-2: #ff00ff;
+    --text-primary: #f0f0f5;
+    --text-secondary: #9a9ab5;
+    --accent-gradient: linear-gradient(135deg, #00fff0, #ff00ff);
+
+    --rule: rgba(0, 255, 240, 0.22);
+    --rule-soft: rgba(0, 255, 240, 0.08);
+    --max: 1080px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* height:auto é obrigatório aqui: as <img> declaram width/height
+   para reservar espaço e evitar layout shift, mas sem isto a altura
+   fica travada no valor do atributo (2400px) enquanto a largura
+   encolhe — o print estica e empurra o texto para fora da tela. */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ---------- Hero ---------- */
+
+/* Só padding-top/bottom nas seções: o shorthand `padding` zeraria
+   o recuo lateral que .wrap aplica (mesma especificidade, e estas
+   regras vêm depois), colando o texto na borda no celular. */
+.hero {
+    padding-top: 5rem;
+    padding-bottom: 4rem;
+    text-align: center;
+}
+
+.hero__icon {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 1.75rem;
+    border-radius: 22px;
+    border: 1px solid var(--rule);
+}
+
+/* "EMPREENDEDOR" são 12 caracteres em caixa alta com tracking
+   largo: a escala mínima precisa ser pequena o bastante para a
+   palavra caber inteira em 360px sem estourar a linha. */
+.hero__name {
+    font-size: clamp(1.75rem, 7.5vw, 4rem);
+    line-height: 1.05;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+}
+
+.hero__tagline {
+    margin-top: 0.75rem;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+}
+
+.accent-line {
+    height: 2px;
+    background: var(--accent-gradient);
+    width: 60px;
+    margin: 1.75rem auto;
+}
+
+.hero__pitch {
+    max-width: 34rem;
+    margin: 0 auto 2.25rem;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+}
+
+/* Botão de download */
+
+.cta {
+    display: inline-block;
+    padding: 1rem 2.25rem;
+    background: var(--accent-gradient);
+    color: #000;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.cta:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.cta:active {
+    transform: translateY(0);
+}
+
+.cta__note {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.hero__shot {
+    margin: 3.5rem auto 0;
+    max-width: 300px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- A régua do dia (elemento assinatura) ----------
+   Cada seção é ancorada no horário em que aquela tela é usada
+   de verdade. A ordem carrega informação: é a jornada de um
+   dia de atendimento, não uma lista numerada arbitrária. */
+
+.day {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+}
+
+.day__intro {
+    text-align: center;
+    padding: 3rem 0 3.5rem;
+    border-top: 1px solid var(--rule-soft);
+}
+
+.day__intro h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.day__intro p {
+    max-width: 34rem;
+    margin: 1rem auto 0;
+    color: var(--text-secondary);
+}
+
+.hour {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0 2.5rem;
+    align-items: start;
+    padding: 3rem 0;
+    border-top: 1px solid var(--rule-soft);
+}
+
+/* A coluna do horário: o marcador da régua */
+.hour__time {
+    position: sticky;
+    top: 2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    padding-top: 0.35rem;
+}
+
+.hour__time span {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-secondary);
+}
+
+/* start, não center: o título precisa nascer na mesma linha do
+   horário, senão a régua deixa de amarrar a hora ao conteúdo. */
+.hour__body {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 2.5rem;
+    align-items: start;
+    border-left: 1px solid var(--rule);
+    padding-left: 2.5rem;
+}
+
+.hour h3 {
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.9rem;
+}
+
+.hour p {
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+}
+
+.hour ul {
+    list-style: none;
+}
+
+.hour li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.hour li::before {
+    content: "◈";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+.hour__shot {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Para quem é ---------- */
+
+.who {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    border-top: 1px solid var(--rule-soft);
+    text-align: center;
+}
+
+.who h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.who__list {
+    max-width: 46rem;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 2;
+}
+
+.who__list b {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ---------- Fechamento ---------- */
+
+.close {
+    text-align: center;
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+    border-top: 1px solid var(--rule-soft);
+}
+
+.close h2 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 1.75rem;
+}
+
+/* ---------- Rodapé ---------- */
+
+footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.5rem 0 3.5rem;
+    text-align: center;
+}
+
+.footer-links {
+    margin-bottom: 1rem;
+}
+
+.footer-links a {
+    display: inline-block;
+    margin: 0 0.75rem 0.5rem;
+    font-size: 0.9rem;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Movimento ---------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .cta {
+        transition: none;
+    }
+}
+
+/* ---------- Responsivo ----------
+   No celular a régua vertical não cabe: o horário vira uma
+   etiqueta acima do bloco, mantendo a leitura de linha do tempo. */
+
+@media (max-width: 860px) {
+    .hour__body {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .hour__shot {
+        max-width: 260px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero {
+        padding-top: 3.5rem;
+        padding-bottom: 3rem;
+    }
+
+    /* Tracking mais apertado no celular: o do desktop soma ~50px
+       de espaçamento na palavra e a joga para fora da tela. */
+    .hero__name {
+        letter-spacing: 0.08em;
+    }
+
+    .hour {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 2.5rem 0;
+    }
+
+    .hour__time {
+        position: static;
+        text-align: left;
+        padding-top: 0;
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+    }
+
+    .hour__time span {
+        margin-top: 0;
+    }
+
+    .hour__body {
+        border-left: none;
+        padding-left: 0;
+    }
+}
